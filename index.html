@@ -9,12 +9,14 @@
   html, body { height: 100%; margin: 0; background: #0A0A0A; color: #EDEDED; font: 17px -apple-system, system-ui, sans-serif; }
   body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
   a { color: #0A0A0A; background: #EDEDED; padding: 12px 20px; border-radius: 999px; text-decoration: none; font-weight: 600; }
+  .quiet { color: #EDEDED; background: none; border: 1px solid #454545; }
   p { color: #EDEDEDB3; margin: 0; padding: 0 24px; text-align: center; overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
 <p id="note">Відкриваю Obsidian…</p>
 <a id="go" href="#" hidden>Відкрити в Obsidian</a>
+<a id="find" class="quiet" href="#" hidden>Знайти за назвою</a>
 <script>
   // Адреса нотатки стоїть після # і тому не надсилається на сервер.
   // Приклад: https://ВАШЕ_ІМ'Я.github.io/obsidian/#open?vault=My%20Life&file=Knowledge%2FNotes%2FНазва
@@ -25,6 +27,10 @@
     var file = /[?&](?:file|query)=([^&]*)/.exec(url), name = "";
     try { name = file ? decodeURIComponent(file[1]).split("/").pop() : ""; } catch (e) {}
     note.textContent = name || "Відкриваю Obsidian…";
+    // Запасний шлях: пошук за назвою файлу показує, чи є ця нотатка на телефоні.
+    var find = document.getElementById("find"), vault = /[?&]vault=([^&]*)/.exec(url);
+    find.hidden = !(name && vault && url.indexOf("obsidian://open?") === 0);
+    if (!find.hidden) find.href = "obsidian://search?vault=" + vault[1] + "&query=" + encodeURIComponent('file:"' + name + '"');
   }
   function run() {
     var q = location.hash.slice(1);
