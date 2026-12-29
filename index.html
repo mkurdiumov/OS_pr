@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Obsidian</title>
+<style>
+  html, body { height: 100%; margin: 0; background: #0A0A0A; color: #EDEDED; font: 17px -apple-system, system-ui, sans-serif; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+  a { color: #0A0A0A; background: #EDEDED; padding: 12px 20px; border-radius: 999px; text-decoration: none; font-weight: 600; }
+  p { color: #EDEDEDB3; margin: 0; }
+</style>
+</head>
+<body>
+<p id="note">Відкриваю Obsidian…</p>
+<a id="go" href="#" hidden>Відкрити в Obsidian</a>
+<script>
+  // Адреса нотатки стоїть після # і тому не надсилається на сервер.
+  // Приклад: https://ВАШЕ_ІМ'Я.github.io/obsidian/#open?vault=My%20Life&file=Knowledge%2FNotes%2FНазва
+  var q = location.hash.slice(1);
+  var go = document.getElementById("go"), note = document.getElementById("note");
+  if (/^(open|new|search)\?[^\s]*$/.test(q)) {
+    var url = "obsidian://" + q;
+    go.href = url;
+    go.hidden = false;
+    location.replace(url);
+  } else {
+    note.textContent = "Немає адреси нотатки.";
+  }
+</script>
+</body>
+</html>
